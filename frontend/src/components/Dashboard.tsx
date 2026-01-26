@@ -132,8 +132,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ onStartNegotiation }) => {
             </div>
           )}
 
-          {/* Start Negotiation Button */}
-          <div className="flex justify-center pt-4">
+          {/* Action Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <button
               onClick={handleStartNegotiation}
               disabled={!isConfigValid}
@@ -147,7 +147,27 @@ export const Dashboard: React.FC<DashboardProps> = ({ onStartNegotiation }) => {
               `}
               aria-label="Start negotiation session"
             >
-              🚀 Start Negotiation
+              💬 Start Negotiation
+            </button>
+            
+            <button
+              onClick={() => {
+                if (isConfigValid && selectedProduct) {
+                  alert(`✅ Purchase Confirmed!\n\nProduct: ${selectedProduct}\nQuantity: ${quantity} Kg\nRole: ${selectedRole}\n\nThank you for your order!`);
+                }
+              }}
+              disabled={!isConfigValid}
+              className={`
+                px-8 py-4 rounded-lg font-bold text-lg transition-all duration-200
+                ${
+                  isConfigValid
+                    ? 'bg-gradient-to-r from-green-600 to-green-700 text-white shadow-lg hover:shadow-xl hover:scale-105 cursor-pointer'
+                    : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                }
+              `}
+              aria-label="Buy now without negotiation"
+            >
+              🛒 Buy Now
             </button>
           </div>
         </div>

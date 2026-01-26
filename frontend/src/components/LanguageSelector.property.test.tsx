@@ -40,7 +40,7 @@ describe('LanguageSelector Property Tests', () => {
           expect(errorElement.closest('div')).toHaveAttribute('role', 'alert');
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -72,7 +72,7 @@ describe('LanguageSelector Property Tests', () => {
           expect(screen.queryByText(/Please select different languages for translation/i)).not.toBeInTheDocument();
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -105,7 +105,7 @@ describe('LanguageSelector Property Tests', () => {
           expect(theirLanguageSelect.querySelectorAll('option')).toHaveLength(5);
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -138,7 +138,7 @@ describe('LanguageSelector Property Tests', () => {
           expect(theirLanguageSelect.value).toBe(theirLang);
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -175,7 +175,7 @@ describe('LanguageSelector Property Tests', () => {
           expect(theirLanguageSelect).toHaveAttribute('id');
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 });

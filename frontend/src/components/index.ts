@@ -9,3 +9,7 @@ export { MarketRateTicker } from './MarketRateTicker';
 export { Dashboard } from './Dashboard';
 export { MessageBubble } from './MessageBubble';
 export { SpeechButton } from './SpeechButton';
+export { NegotiationRoom } from './NegotiationRoom';
+export { ChatInput } from './ChatInput';
+export { SmartReplyBar } from './SmartReplyBar';
+export { SpeakerIcon } from './SpeakerIcon';

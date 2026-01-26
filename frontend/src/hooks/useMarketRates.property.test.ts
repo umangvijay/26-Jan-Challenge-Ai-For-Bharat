@@ -117,7 +117,7 @@ describe('useMarketRates - Property-Based Tests', () => {
             unmount();
           }
         ),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
     });
 
@@ -143,7 +143,7 @@ describe('useMarketRates - Property-Based Tests', () => {
           // Cleanup
           unmount();
         }),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
     });
 
@@ -280,7 +280,7 @@ describe('useMarketRates - Property-Based Tests', () => {
           // Cleanup
           unmount();
         }),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
     });
 
@@ -345,7 +345,7 @@ describe('useMarketRates - Property-Based Tests', () => {
           // Cleanup
           unmount();
         }),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
     });
 

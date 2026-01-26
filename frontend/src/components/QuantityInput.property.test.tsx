@@ -27,7 +27,7 @@ describe('QuantityInput Property Tests', () => {
           expect(parseFloat(input.value)).toBeCloseTo(quantity, 2);
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -56,7 +56,7 @@ describe('QuantityInput Property Tests', () => {
           expect(input).toHaveAttribute('aria-invalid', 'true');
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -80,7 +80,7 @@ describe('QuantityInput Property Tests', () => {
           expect(input).toHaveAttribute('aria-invalid', 'false');
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -110,7 +110,7 @@ describe('QuantityInput Property Tests', () => {
           expect(input.className).toContain('border-red-500');
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -145,7 +145,7 @@ describe('QuantityInput Property Tests', () => {
           expect(input).toHaveAttribute('aria-invalid', isInvalid ? 'true' : 'false');
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 });

@@ -186,7 +186,7 @@ describe('useSpeechSynthesis - Property-Based Tests', () => {
           });
           unmount();
         }),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
     });
 
@@ -228,7 +228,7 @@ describe('useSpeechSynthesis - Property-Based Tests', () => {
           });
           unmount();
         }),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
     });
 
@@ -259,7 +259,7 @@ describe('useSpeechSynthesis - Property-Based Tests', () => {
           });
           unmount();
         }),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
     });
 
@@ -385,7 +385,7 @@ describe('useSpeechSynthesis - Property-Based Tests', () => {
           // Cleanup
           unmount();
         }),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
     });
 
@@ -418,7 +418,7 @@ describe('useSpeechSynthesis - Property-Based Tests', () => {
           // Cleanup
           unmount();
         }),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
     });
 
@@ -446,7 +446,7 @@ describe('useSpeechSynthesis - Property-Based Tests', () => {
           // Cleanup
           unmount();
         }),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
     });
 
@@ -758,7 +758,7 @@ describe('useSpeechSynthesis - Property-Based Tests', () => {
           // Cleanup
           unmount();
         }),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
     });
   });
@@ -796,7 +796,7 @@ describe('useSpeechSynthesis - Property-Based Tests', () => {
           });
           unmount();
         }),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
     });
   });

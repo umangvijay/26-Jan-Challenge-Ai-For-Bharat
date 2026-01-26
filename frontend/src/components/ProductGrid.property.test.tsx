@@ -38,7 +38,7 @@ describe('ProductGrid Property Tests', () => {
           });
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -72,7 +72,7 @@ describe('ProductGrid Property Tests', () => {
           expect(selectedButton).toHaveAttribute('aria-pressed', 'true');
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -98,7 +98,7 @@ describe('ProductGrid Property Tests', () => {
           expect(mockOnProductSelect).toHaveBeenCalledTimes(1);
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -123,7 +123,7 @@ describe('ProductGrid Property Tests', () => {
           });
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 });

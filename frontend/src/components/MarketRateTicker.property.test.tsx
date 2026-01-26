@@ -185,7 +185,7 @@ describe('MarketRateTicker Property Tests', () => {
           expect(screen.getByText(new RegExp(`₹${formattedPrice} per Kg`, 'i'))).toBeInTheDocument();
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 });

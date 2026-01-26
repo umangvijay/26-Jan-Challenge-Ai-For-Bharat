@@ -17,7 +17,7 @@ EQUALITY of status and of opportunity; and to promote among them all FRATERNITY 
 dignity of the individual and the unity and integrity of the Nation;`;
 
   return (
-    <footer className="relative w-full bg-gradient-to-r from-saffron-500 to-saffron-600 py-4 px-6 overflow-hidden">
+    <footer className="relative w-full bg-gradient-to-r from-orange-500 to-orange-600 py-4 px-6 overflow-hidden">
       {/* Faded Preamble background */}
       <div 
         className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none"

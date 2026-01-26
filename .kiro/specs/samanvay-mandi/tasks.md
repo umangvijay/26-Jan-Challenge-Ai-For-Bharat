@@ -225,12 +225,12 @@ This implementation plan breaks down the Samanvay PWA into discrete, incremental
     - Trigger immediate message send on click
     - _Requirements: 8.1, 8.2, 8.3, 8.5_
   
-  - [~] 7.6 Write property tests for SmartReplyBar
+  - [x] 7.6 Write property tests for SmartReplyBar
     - **Property 18: Smart Reply Immediate Send**
     - **Property 19: Smart Reply Translation**
     - **Validates: Requirements 8.3, 8.4**
   
-  - [~] 7.7 Create ChatInput component
+  - [x] 7.7 Create ChatInput component
     - Implement text input field
     - Integrate SpeechButton
     - Add send button
@@ -238,7 +238,7 @@ This implementation plan breaks down the Samanvay PWA into discrete, incremental
     - Clear input after send
     - _Requirements: 5.1, 7.1_
   
-  - [~] 7.8 Implement message translation logic
+  - [x] 7.8 Implement message translation logic
     - Call API client negotiate() function
     - Handle loading state with AshokaChakraLoader
     - Handle errors with error display
@@ -250,7 +250,7 @@ This implementation plan breaks down the Samanvay PWA into discrete, incremental
     - **Property 15: Message Translation Round Trip**
     - **Validates: Requirements 3.4, 7.1**
   
-  - [~] 7.10 Implement confetti celebration effect
+  - [x] 7.10 Implement confetti celebration effect
     - Detect celebration_flag from API response
     - Trigger react-confetti on flag true
     - Auto-stop after 5 seconds
@@ -265,7 +265,7 @@ This implementation plan breaks down the Samanvay PWA into discrete, incremental
     - **Property 27: Confetti Idempotence**
     - **Validates: Requirements 11.1, 11.3, 11.4, 11.5**
   
-  - [~] 7.12 Assemble NegotiationRoom component
+  - [x] 7.12 Assemble NegotiationRoom component
     - Integrate all sub-components
     - Manage chat state (messages, input, recording, sending)
     - Implement message send flow
@@ -281,7 +281,7 @@ This implementation plan breaks down the Samanvay PWA into discrete, incremental
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 9. Implement App component and routing
-  - [~] 9.1 Create App component with view state management
+  - [x] 9.1 Create App component with view state management
     - Manage currentView state (dashboard | negotiation)
     - Manage sessionConfig state
     - Implement startNegotiation() function
@@ -289,7 +289,7 @@ This implementation plan breaks down the Samanvay PWA into discrete, incremental
     - Render Dashboard or NegotiationRoom based on state
     - _Requirements: All (integration)_
   
-  - [~] 9.2 Add page transition animations
+  - [x] 9.2 Add page transition animations
     - Use Framer Motion AnimatePresence
     - Apply fade and slide transitions between views
     - Ensure animations complete within 300ms
@@ -299,7 +299,7 @@ This implementation plan breaks down the Samanvay PWA into discrete, incremental
     - **Property 38: Navigation Transition Animation**
     - **Validates: Requirements 16.3**
   
-  - [~] 9.4 Add ThemeFooter to App layout
+  - [x] 9.4 Add ThemeFooter to App layout
     - Position footer at bottom of viewport
     - Ensure visibility on all views
     - _Requirements: 12.5_

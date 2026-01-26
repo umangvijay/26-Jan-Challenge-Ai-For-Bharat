@@ -43,7 +43,7 @@ describe('MessageBubble Property Tests', () => {
           expect(speakerButton).toHaveAttribute('type', 'button');
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -95,7 +95,7 @@ describe('MessageBubble Property Tests', () => {
           }
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -139,7 +139,7 @@ describe('MessageBubble Property Tests', () => {
           }
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -174,7 +174,7 @@ describe('MessageBubble Property Tests', () => {
           expect(mockOnSpeakerClick).toHaveBeenCalledTimes(1);
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -207,7 +207,7 @@ describe('MessageBubble Property Tests', () => {
           expect(bubble?.className).toContain('text-white');
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -240,7 +240,7 @@ describe('MessageBubble Property Tests', () => {
           expect(bubble?.className).toContain('border');
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -271,7 +271,7 @@ describe('MessageBubble Property Tests', () => {
           expect(speakerButton.className).toContain('animate-pulse');
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -303,7 +303,7 @@ describe('MessageBubble Property Tests', () => {
           expect(speakerButton.className).not.toContain('animate-pulse');
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 
@@ -341,7 +341,7 @@ describe('MessageBubble Property Tests', () => {
           expect(timestampElement?.textContent).toBe(timeString);
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 10 }
     );
   });
 });

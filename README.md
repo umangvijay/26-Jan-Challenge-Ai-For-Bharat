@@ -2,112 +2,116 @@
 
 A Progressive Web App enabling real-time multilingual negotiation between farmers and traders in Indian agricultural markets.
 
+## 🚀 How to Run
+
+### Quick Start
+1. Open VS Code terminal: `Ctrl + ``
+2. Run: `.\run-simple.ps1`
+3. Open browser: **http://localhost:5173**
+
+Two PowerShell windows will open (backend + frontend). Close them to stop.
+
+**Note**: The app will work even if the backend fails to start - it uses mock translations as a fallback.
+
+### Alternative: Run in VS Code Terminal
+Open 2 terminals in VS Code:
+- Terminal 1: `.\run-backend.ps1`
+- Terminal 2: `.\run-frontend.ps1`
+
+Then open: **http://localhost:5173**
+
+---
+
 ## Prerequisites
 
-Before setting up the project, ensure you have the following installed:
+- **Node.js** (v18+) - [Download](https://nodejs.org/)
+- **Python** (v3.9+) - [Download](https://www.python.org/downloads/)
 
-- **Node.js** (v18 or higher) - [Download](https://nodejs.org/)
-- **Python** (v3.9 or higher) - [Download](https://www.python.org/downloads/)
-- **npm** (comes with Node.js)
-- **pip** (comes with Python)
+---
 
 ## Project Structure
 
 ```
 samanvay/
-├── frontend/          # React + Vite frontend
+├── frontend/          # React + Vite + TypeScript
 │   ├── src/
 │   │   ├── components/
 │   │   ├── hooks/
 │   │   ├── services/
-│   │   ├── utils/
-│   │   ├── App.tsx
-│   │   └── main.tsx
-│   ├── public/
-│   ├── package.json
-│   └── vite.config.ts
-├── backend/           # FastAPI backend
+│   │   └── types/
+│   └── package.json
+├── backend/           # FastAPI + Python
 │   ├── app/
 │   │   ├── main.py
 │   │   ├── models.py
 │   │   └── services/
-│   ├── requirements.txt
-│   └── venv/
+│   └── requirements.txt
 └── README.md
 ```
 
-## Setup Instructions
-
-### Frontend Setup
-
-1. Navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-The frontend will be available at `http://localhost:5173`
-
-### Backend Setup
-
-1. Navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
-
-2. Create a virtual environment:
-   ```bash
-   python -m venv venv
-   ```
-
-3. Activate the virtual environment:
-   - Windows: `venv\Scripts\activate`
-   - macOS/Linux: `source venv/bin/activate`
-
-4. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-5. Start the FastAPI server:
-   ```bash
-   uvicorn app.main:app --reload --port 8000
-   ```
-
-The backend API will be available at `http://localhost:8000`
-
-## Development
-
-- Frontend runs on port 5173 (Vite default)
-- Backend runs on port 8000 (FastAPI)
-- CORS is configured to allow communication between frontend and backend
-
-## Theme
-
-The application uses Republic Day themed colors:
-- **Saffron**: `#f97316` (orange-500/600)
-- **Green**: `#15803d` (green-700)
-- **Navy Blue**: `#000080`
+---
 
 ## Features
 
+- **Two Purchase Options**:
+  - **Buy Now**: Purchase directly without negotiation
+  - **Start Negotiation**: Negotiate price before purchase
 - Real-time speech-to-text and text-to-speech
 - Multilingual translation (Hindi, English, Tamil, Marathi, Bengali)
 - Market rate display
 - Smart reply suggestions
 - Deal celebration effects
+- Complete Purchase button after negotiation
 - Offline support (PWA)
 - Responsive design
 
-## License
+---
+
+## Tech Stack
+
+- **Frontend**: React, TypeScript, Vite, Tailwind CSS, Framer Motion, Axios
+- **Backend**: Python, FastAPI, Pydantic
+- **Testing**: Vitest, fast-check (property-based testing), Pytest, Hypothesis
+
+---
+
+## Theme
+
+Republic Day themed colors:
+- **Saffron**: `#f97316` (orange-500/600)
+- **Green**: `#15803d` (green-700)
+- **Navy Blue**: `#000080`
+
+---
+
+## Troubleshooting
+
+### "npm is not recognized"
+- Install Node.js from https://nodejs.org/
+- Restart VS Code
+
+### "python is not recognized"
+- Try `python3` or `py` instead
+- Edit `run-backend.ps1` and change `python` to `python3`
+
+### White screen in browser
+- Wait 10 seconds for servers to start
+- Refresh the page (F5)
+- Check both PowerShell windows are running
+
+### No reply when typing messages
+- Make sure backend is running (check PowerShell window)
+- Look for "Application startup complete" message
+- Check browser console for errors (F12)
+
+---
+
+## URLs
+
+- **Frontend**: http://localhost:5173
+- **Backend API**: http://localhost:8000
+- **API Docs**: http://localhost:8000/docs
+
+---
 
 Built for Republic Day Hackathon 2026 - "Digital Swaraj"

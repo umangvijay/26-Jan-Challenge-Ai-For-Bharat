@@ -16,10 +16,10 @@ import type { NegotiateRequest, NegotiateResponse, MarketRatesResponse } from '.
 
 // Configuration constants
 const BASE_URL = 'http://localhost:8000';
-const DEFAULT_TIMEOUT = 5000; // 5 seconds
+const DEFAULT_TIMEOUT = 3000; // 3 seconds (reduced from 5)
 const MARKET_RATES_TIMEOUT = 3000; // 3 seconds
-const MAX_RETRIES = 3;
-const RETRY_DELAY = 1000; // 1 second base delay
+const MAX_RETRIES = 1; // Reduced from 3 to fail faster
+const RETRY_DELAY = 500; // 0.5 second base delay (reduced from 1)
 
 /**
  * Custom error class for API errors
