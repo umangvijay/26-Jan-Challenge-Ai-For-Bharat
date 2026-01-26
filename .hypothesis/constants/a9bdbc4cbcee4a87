@@ -1,0 +1,4 @@
+# file: D:\c++ homework\kiro 3\backend\app\models.py
+# hypothesis_version: 6.151.2
+
+[-1.0, 1.0, 1000, '^(hi|en|ta|mr|bn)$']
