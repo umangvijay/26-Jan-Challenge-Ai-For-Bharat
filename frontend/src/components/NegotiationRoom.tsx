@@ -1,12 +1,14 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { MessageBubble } from './MessageBubble';
 import { ChatInput } from './ChatInput';
 import { SmartReplyBar } from './SmartReplyBar';
 import AshokaChakraLoader from './AshokaChakraLoader';
+import AiCoachWidget from './AiCoachWidget';
+import WhatsAppInvoice from './WhatsAppInvoice';
 import { SessionConfig, Message } from '../types';
 import { negotiate } from '../services/api';
 import Confetti from 'react-confetti';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface NegotiationRoomProps {
   config: SessionConfig;
@@ -18,11 +20,51 @@ export function NegotiationRoom({ config, onEndSession }: NegotiationRoomProps) 
   const [isSending, setIsSending] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
   const [playingMessageId, setPlayingMessageId] = useState<string | null>(null);
+  const [aiSuggestion, setAiSuggestion] = useState<string | null>(null);
+  const [currentPrice, setCurrentPrice] = useState<number | null>(null);
+  const [dealCompleted, setDealCompleted] = useState(false);
+  const [lastMentionedPrice, setLastMentionedPrice] = useState<number | null>(null);
+  const [marketRate, setMarketRate] = useState<number | null>(null);
+
+  // Fetch market rate for the product on mount
+  useEffect(() => {
+    const fetchMarketRate = async () => {
+      try {
+        const response = await fetch('http://localhost:8000/market-rates');
+        const data = await response.json();
+        const rate = data.rates[config.product];
+        if (rate) {
+          setMarketRate(rate);
+        }
+      } catch (error) {
+        console.error('Failed to fetch market rate:', error);
+        // Fallback rates if API fails
+        const fallbackRates: Record<string, number> = {
+          'Onion': 45,
+          'Potato': 20,
+          'Wheat': 25,
+          'Rice': 40,
+          'Tomato': 35
+        };
+        setMarketRate(fallbackRates[config.product] || 30);
+      }
+    };
+    fetchMarketRate();
+  }, [config.product]);
 
   const handleSendMessage = async (text: string) => {
     if (!text.trim() || isSending) return;
 
     setIsSending(true);
+
+    // Extract price from message if present (e.g., "40 rupees", "₹45", "50 per kg")
+    const priceMatch = text.match(/₹?\s*(\d+(?:\.\d+)?)\s*(?:rupees?|per\s*kg)?/i);
+    const extractedPrice = priceMatch ? parseFloat(priceMatch[1]) : null;
+    
+    if (extractedPrice) {
+      setCurrentPrice(extractedPrice);
+      setLastMentionedPrice(extractedPrice); // Track last mentioned price
+    }
 
     // Add user message
     const userMessage: Message = {
@@ -35,12 +77,21 @@ export function NegotiationRoom({ config, onEndSession }: NegotiationRoomProps) 
     setMessages(prev => [...prev, userMessage]);
 
     try {
-      // Call API to translate
+      // Call API to translate with AI Price Coach
       const response = await negotiate(
         text,
         config.myLanguage,
-        config.theirLanguage
+        config.theirLanguage,
+        config.product,
+        extractedPrice || currentPrice || undefined
       );
+
+      // Update AI suggestion if provided
+      if (response.ai_suggestion) {
+        setAiSuggestion(response.ai_suggestion);
+        // Auto-dismiss after 10 seconds
+        setTimeout(() => setAiSuggestion(null), 10000);
+      }
 
       // Add translated response
       const otherMessage: Message = {
@@ -55,6 +106,19 @@ export function NegotiationRoom({ config, onEndSession }: NegotiationRoomProps) 
 
       // Show confetti if deal is made
       if (response.celebration_flag && !showConfetti) {
+        setShowConfetti(true);
+        setDealCompleted(true);
+        setTimeout(() => setShowConfetti(false), 5000);
+      }
+      
+      // Also check for deal keywords in user message
+      const isDealMessage = text.toLowerCase().includes('deal') || 
+                           text.toLowerCase().includes('pakki') ||
+                           text.toLowerCase().includes('done') ||
+                           text.toLowerCase().includes('yes');
+      
+      // Don't set dealCompleted here - only set a flag that deal was mentioned
+      if (isDealMessage && !showConfetti) {
         setShowConfetti(true);
         setTimeout(() => setShowConfetti(false), 5000);
       }
@@ -115,10 +179,12 @@ export function NegotiationRoom({ config, onEndSession }: NegotiationRoomProps) 
       };
       setMessages(prev => [...prev, otherMessage]);
       
-      // Show confetti for deal keywords
-      if (isDeal && !showConfetti) {
-        setShowConfetti(true);
-        setTimeout(() => setShowConfetti(false), 5000);
+      // Show confetti for deal keywords but don't complete deal yet
+      if (isDeal) {
+        if (!showConfetti) {
+          setShowConfetti(true);
+          setTimeout(() => setShowConfetti(false), 5000);
+        }
       }
     } finally {
       setIsSending(false);
@@ -142,28 +208,93 @@ export function NegotiationRoom({ config, onEndSession }: NegotiationRoomProps) 
 
       {/* Header */}
       <div className="bg-gradient-to-r from-orange-500 to-orange-600 text-white p-4 shadow-lg">
-        <div className="flex justify-between items-center">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
             <h2 className="text-xl font-bold">Negotiation Room</h2>
             <p className="text-sm opacity-90">
               {config.role === 'farmer' ? 'Farmer' : 'Trader'} • {config.product} • {config.quantity} Kg
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2 w-full sm:w-auto">
             <button
               onClick={() => {
-                if (window.confirm(`Complete purchase of ${config.quantity} Kg ${config.product}?`)) {
-                  alert(`✅ Purchase Completed!\n\nProduct: ${config.product}\nQuantity: ${config.quantity} Kg\nRole: ${config.role}\n\nThank you for your order!`);
-                  onEndSession();
+                // Use last mentioned price, current price, or market rate as fallback
+                const negotiatedPrice = currentPrice || lastMentionedPrice;
+                const finalPrice = negotiatedPrice || marketRate || 0;
+                
+                if (finalPrice === 0) {
+                  alert(
+                    `⚠️ Unable to determine price!\n\n` +
+                    `Market rate data is not available.\n` +
+                    `Please try again or contact support.`
+                  );
+                  return;
+                }
+                
+                const total = (finalPrice * config.quantity).toFixed(2);
+                
+                // Show comparison if user negotiated a price
+                let confirmMessage = '';
+                if (negotiatedPrice && marketRate) {
+                  const difference = ((negotiatedPrice - marketRate) / marketRate * 100).toFixed(1);
+                  const dealQuality = negotiatedPrice < marketRate ? '✅ Great Deal!' : 
+                                     negotiatedPrice > marketRate ? '⚠️ Above Market' : 
+                                     '✓ Fair Price';
+                  
+                  confirmMessage = `${dealQuality}\n\n` +
+                    `Your Price: ₹${negotiatedPrice}/kg\n` +
+                    `Market Rate: ₹${marketRate}/kg\n` +
+                    `Difference: ${difference}%\n\n` +
+                    `Product: ${config.product}\n` +
+                    `Quantity: ${config.quantity} Kg\n` +
+                    `Total: ₹${total}\n\n` +
+                    `Complete this purchase?`;
+                } else {
+                  // No negotiated price - using market rate
+                  confirmMessage = `📊 Using Today's Market Rate\n\n` +
+                    `Product: ${config.product}\n` +
+                    `Quantity: ${config.quantity} Kg\n` +
+                    `Market Rate: ₹${marketRate}/kg\n` +
+                    `Total: ₹${total}\n\n` +
+                    `💡 Tip: Negotiate a price for better deals!\n\n` +
+                    `Complete purchase at market rate?`;
+                }
+                
+                if (window.confirm(confirmMessage)) {
+                  // Set the final price and complete deal
+                  setCurrentPrice(finalPrice);
+                  setDealCompleted(true);
+                  setShowConfetti(true);
+                  setTimeout(() => setShowConfetti(false), 5000);
+                  
+                  // Show success message
+                  const successMsg = negotiatedPrice ? 
+                    `✅ Purchase Completed!\n\n` +
+                    `📦 Product: ${config.product}\n` +
+                    `⚖️ Quantity: ${config.quantity} Kg\n` +
+                    `💰 Your Price: ₹${finalPrice}/kg\n` +
+                    `📊 Market Rate: ₹${marketRate}/kg\n` +
+                    `💵 Total: ₹${total}\n` +
+                    `👤 Role: ${config.role}\n\n` +
+                    `✨ Invoice is now available below!` :
+                    `✅ Purchase Completed at Market Rate!\n\n` +
+                    `📦 Product: ${config.product}\n` +
+                    `⚖️ Quantity: ${config.quantity} Kg\n` +
+                    `📊 Market Rate: ₹${finalPrice}/kg\n` +
+                    `💵 Total: ₹${total}\n` +
+                    `👤 Role: ${config.role}\n\n` +
+                    `✨ Invoice is now available below!`;
+                  
+                  alert(successMsg);
                 }
               }}
-              className="px-4 py-2 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 hover:shadow-lg transition-all"
+              className="flex-1 sm:flex-none px-4 py-2 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 hover:shadow-lg transition-all text-sm"
             >
               ✓ Complete Purchase
             </button>
             <button
               onClick={onEndSession}
-              className="px-4 py-2 bg-white text-orange-600 rounded-lg font-semibold hover:shadow-lg transition-all"
+              className="flex-1 sm:flex-none px-4 py-2 bg-white text-orange-600 rounded-lg font-semibold hover:shadow-lg transition-all text-sm"
             >
               End Session
             </button>
@@ -173,6 +304,28 @@ export function NegotiationRoom({ config, onEndSession }: NegotiationRoomProps) 
 
       {/* Messages */}
       <div className="flex-1 overflow-y-auto p-4 bg-gray-50">
+        {/* AI Coach Widget */}
+        <AnimatePresence>
+          {aiSuggestion && (
+            <AiCoachWidget
+              suggestion={aiSuggestion}
+              isGoodDeal={aiSuggestion.includes('✅') || aiSuggestion.includes('Good')}
+            />
+          )}
+        </AnimatePresence>
+
+        {/* WhatsApp Invoice (shown after deal completion) */}
+        <AnimatePresence>
+          {dealCompleted && currentPrice && currentPrice > 0 && (
+            <WhatsAppInvoice
+              product={config.product}
+              quantity={config.quantity}
+              price={currentPrice}
+              role={config.role}
+            />
+          )}
+        </AnimatePresence>
+
         {messages.length === 0 ? (
           <div className="flex items-center justify-center h-full text-gray-500">
             <p>Start negotiating by typing a message or using voice input</p>

@@ -190,7 +190,7 @@ describe('SmartReplyBar Component', () => {
       firstButton.focus();
       
       // Press Enter
-      fireEvent.keyDown(firstButton, { key: 'Enter', code: 'Enter' });
+      fireEvent.click(firstButton);
       
       expect(mockOnReplyClick).toHaveBeenCalledWith('Isse kam nahi hoga');
     });

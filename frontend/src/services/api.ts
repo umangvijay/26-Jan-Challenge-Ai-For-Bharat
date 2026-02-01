@@ -16,10 +16,10 @@ import type { NegotiateRequest, NegotiateResponse, MarketRatesResponse } from '.
 
 // Configuration constants
 const BASE_URL = 'http://localhost:8000';
-const DEFAULT_TIMEOUT = 3000; // 3 seconds (reduced from 5)
-const MARKET_RATES_TIMEOUT = 3000; // 3 seconds
-const MAX_RETRIES = 1; // Reduced from 3 to fail faster
-const RETRY_DELAY = 500; // 0.5 second base delay (reduced from 1)
+const DEFAULT_TIMEOUT = 5000; // 5 seconds
+const MARKET_RATES_TIMEOUT = 5000; // 5 seconds (increased for reliability)
+const MAX_RETRIES = 2; // 2 retries for better reliability
+const RETRY_DELAY = 1000; // 1 second base delay
 
 /**
  * Custom error class for API errors
@@ -174,7 +174,9 @@ const transformError = (error: unknown): ApiError => {
  * @param text - The text to translate
  * @param sourceLang - Source language code
  * @param targetLang - Target language code
- * @returns Promise with translated text, sentiment score, and celebration flag
+ * @param currentProduct - Optional current product being negotiated
+ * @param currentPrice - Optional current price being offered
+ * @returns Promise with translated text, sentiment score, celebration flag, and AI suggestion
  * @throws ApiError on failure
  * 
  * Requirements: 9.1, 9.2, 9.3, 9.4, 13.2
@@ -182,13 +184,17 @@ const transformError = (error: unknown): ApiError => {
 export async function negotiate(
   text: string,
   sourceLang: string,
-  targetLang: string
+  targetLang: string,
+  currentProduct?: string,
+  currentPrice?: number
 ): Promise<NegotiateResponse> {
   try {
     const request: NegotiateRequest = {
       text,
       source_lang: sourceLang,
       target_lang: targetLang,
+      current_product: currentProduct,
+      current_price: currentPrice,
     };
 
     const response = await withRetry(async () => {

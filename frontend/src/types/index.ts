@@ -3,7 +3,7 @@
  */
 
 // Language types
-export type Language = 'hi' | 'en' | 'ta' | 'mr' | 'bn';
+export type Language = 'hi' | 'en' | 'ta' | 'mr' | 'bn' | 'bh' | 'hr';
 
 export const LANGUAGE_NAMES: Record<Language, string> = {
   hi: 'Hindi',
@@ -11,6 +11,8 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
   ta: 'Tamil',
   mr: 'Marathi',
   bn: 'Bengali',
+  bh: 'Bhojpuri',
+  hr: 'Haryanvi',
 };
 
 export const LANGUAGE_CODES: Record<Language, string> = {
@@ -19,6 +21,8 @@ export const LANGUAGE_CODES: Record<Language, string> = {
   ta: 'ta-IN',
   mr: 'mr-IN',
   bn: 'bn-IN',
+  bh: 'hi-IN', // Use Hindi voice for Bhojpuri
+  hr: 'hi-IN', // Use Hindi voice for Haryanvi
 };
 
 // Product types
@@ -61,12 +65,15 @@ export interface NegotiateRequest {
   text: string;
   source_lang: string;
   target_lang: string;
+  current_product?: string;
+  current_price?: number;
 }
 
 export interface NegotiateResponse {
   translated_text: string;
   sentiment_score: number;
   celebration_flag: boolean;
+  ai_suggestion?: string;
 }
 
 export interface MarketRatesResponse {

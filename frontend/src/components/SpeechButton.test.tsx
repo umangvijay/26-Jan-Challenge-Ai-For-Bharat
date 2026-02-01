@@ -253,7 +253,7 @@ describe('SpeechButton Component', () => {
       
       const button = screen.getByRole('button');
       expect(button.className).toContain('bg-red-500');
-      expect(button.className).toContain('animate-pulse');
+      expect(button.className).toContain('scale-110');
     });
 
     it('should apply normal styles when not listening', () => {

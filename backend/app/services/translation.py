@@ -8,7 +8,7 @@ from typing import Tuple
 logger = logging.getLogger(__name__)
 
 # Supported languages
-SUPPORTED_LANGUAGES = {"hi", "en", "ta", "mr", "bn"}
+SUPPORTED_LANGUAGES = {"hi", "en", "ta", "mr", "bn", "bh", "hr"}
 
 # Mock translation dictionary with keyword mappings
 # Format: {source_target: {source_text: target_text}}
@@ -125,9 +125,64 @@ MOCK_TRANSLATIONS = {
         "done": "সম্পন্ন",
         "agreed": "সম্মত",
     },
+    # Bhojpuri to English
+    "bh_en": {
+        "का हाल बा": "How are you",
+        "केतना": "How much",
+        "सौदा हो गइल": "Deal done",
+        "ठीक बा": "Okay",
+        "हाँ": "Yes",
+        "ना": "No",
+        "धन्यवाद": "Thank you",
+        "भाव": "Price",
+        "प्याज": "Onion",
+        "आलू": "Potato",
+    },
+    # English to Bhojpuri
+    "en_bh": {
+        "hello": "का हाल बा",
+        "how are you": "का हाल बा",
+        "how much": "केतना",
+        "deal confirmed": "सौदा हो गइल",
+        "deal done": "सौदा हो गइल",
+        "okay": "ठीक बा",
+        "yes": "हाँ",
+        "no": "ना",
+        "thank you": "धन्यवाद",
+        "price": "भाव",
+        "onion": "प्याज",
+        "potato": "आलू",
+        "deal": "सौदा",
+        "done": "हो गइल",
+        "agreed": "मान गइनी",
+        "pakki": "पक्का",
+    },
+    # Haryanvi to English
+    "hr_en": {
+        "के हाल सै": "How are you",
+        "कितना": "How much",
+        "सौदा पक्का": "Deal confirmed",
+        "ठीक सै": "Okay",
+        "हाँ": "Yes",
+        "ना": "No",
+        "धन्यवाद": "Thank you",
+    },
+    # English to Haryanvi
+    "en_hr": {
+        "hello": "के हाल सै",
+        "how are you": "के हाल सै",
+        "how much": "कितना",
+        "deal confirmed": "सौदा पक्का",
+        "okay": "ठीक सै",
+        "yes": "हाँ",
+        "no": "ना",
+        "thank you": "धन्यवाद",
+        "deal": "सौदा",
+        "done": "हो गया",
+        "agreed": "मान लिया",
+        "pakki": "पक्का",
+    },
 }
-
-# Keywords that trigger celebration
 CELEBRATION_KEYWORDS = {"deal", "done", "agreed", "pakki", "पक्की", "पक्का"}
 
 
@@ -261,8 +316,41 @@ def process_negotiation(
     Returns:
         Tuple of (translated_text, sentiment_score, celebration_flag)
     """
-    # Translate text
-    translated_text = translate_text(text, source_lang, target_lang)
+    # Generate contextual response instead of just translating
+    text_lower = text.lower().strip()
+    
+    # Detect if this is a farmer or trader message based on content
+    # and generate appropriate response
+    response_text = ""
+    
+    # Common negotiation phrases and their responses
+    if "kam nahi" in text_lower or "can't go lower" in text_lower:
+        # Response: Okay, let me think about it
+        response_text = "Thik hai, main sochta hoon" if target_lang == "hi" else "Okay, let me think about it"
+    elif "deal pakki" in text_lower or "deal confirmed" in text_lower:
+        # Response: Great! Deal done!
+        response_text = "Bahut badhiya! Ho gayi deal!" if target_lang == "hi" else "Great! Deal is done!"
+    elif "badhao" in text_lower or "increase" in text_lower:
+        # Response: This is my final offer
+        response_text = "Yeh meri final price hai" if target_lang == "hi" else "This is my final price"
+    elif "hello" in text_lower or "namaste" in text_lower or "नमस्ते" in text_lower:
+        # Response: Hello! What price do you want?
+        response_text = "Namaste! Kya bhav chahiye?" if target_lang == "hi" else "Hello! What price do you want?"
+    elif "yes" in text_lower or "haan" in text_lower or "हाँ" in text_lower:
+        # Response: Very good! Thank you!
+        response_text = "Bahut achha! Dhanyavaad!" if target_lang == "hi" else "Very good! Thank you!"
+    elif "no" in text_lower or "nahi" in text_lower or "नहीं" in text_lower:
+        # Response: No problem, you think about it
+        response_text = "Koi baat nahi, aap sochiye" if target_lang == "hi" else "No problem, you think about it"
+    elif "thank you" in text_lower or "dhanyavaad" in text_lower or "धन्यवाद" in text_lower:
+        # Response: Welcome! Come again
+        response_text = "Swagat hai! Phir aana" if target_lang == "hi" else "Welcome! Come again"
+    elif "how much" in text_lower or "kitna" in text_lower or "कितना" in text_lower:
+        # Response: Today's rate is good
+        response_text = "Aaj ka bhav achha hai" if target_lang == "hi" else "Today's rate is good"
+    else:
+        # Fallback: translate the text
+        response_text = translate_text(text, source_lang, target_lang)
     
     # Analyze sentiment
     sentiment_score = analyze_sentiment(text)
@@ -271,8 +359,43 @@ def process_negotiation(
     celebration_flag = check_celebration(text)
     
     logger.info(
-        f"Processed negotiation: '{text}' -> '{translated_text}' "
+        f"Processed negotiation: '{text}' -> '{response_text}' "
         f"(sentiment: {sentiment_score:.2f}, celebration: {celebration_flag})"
     )
     
-    return translated_text, sentiment_score, celebration_flag
+    return response_text, sentiment_score, celebration_flag
+
+
+def generate_ai_suggestion(
+    current_product: str | None,
+    current_price: float | None,
+    market_rates: dict[str, float]
+) -> str | None:
+    """
+    Generate AI Price Coach suggestion based on current offer vs market rate.
+    
+    Args:
+        current_product: Product being negotiated (e.g., "Onion")
+        current_price: Current price being offered
+        market_rates: Dictionary of current market rates
+    
+    Returns:
+        AI suggestion string or None if no suggestion needed
+    """
+    if not current_product or current_price is None:
+        return None
+    
+    # Get market rate for the product
+    market_price = market_rates.get(current_product)
+    
+    if not market_price:
+        return None
+    
+    # Generate suggestion based on comparison
+    if current_price < market_price:
+        diff = market_price - current_price
+        return f"⚠️ Price is low. Market rate is ₹{market_price:.2f}/kg. Ask for ₹{diff:.2f} more!"
+    elif current_price >= market_price:
+        return f"✅ Good deal! Market rate is ₹{market_price:.2f}/kg. Accept it!"
+    
+    return None

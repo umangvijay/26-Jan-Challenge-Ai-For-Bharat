@@ -5,12 +5,15 @@
  * using fast-check for randomized input generation.
  */
 
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import * as fc from 'fast-check';
 import { SmartReplyBar } from './SmartReplyBar';
 
 describe('SmartReplyBar Property Tests', () => {
+  afterEach(() => {
+    cleanup();
+  });
   /**
    * Property 18: Smart Reply Immediate Send
    * For any smart reply button click, the system should immediately 

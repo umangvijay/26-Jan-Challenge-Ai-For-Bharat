@@ -10,12 +10,14 @@
 import { useEffect, useRef } from 'react';
 import { Mic, MicOff } from 'lucide-react';
 import { useSpeechRecognition } from '../hooks/useSpeechRecognition';
+import VoiceWave from './VoiceWave';
 import { Language } from '../types';
 
 export interface SpeechButtonProps {
   language: Language;
   onTranscriptChange: (transcript: string) => void;
   disabled?: boolean;
+  onListeningChange?: (isListening: boolean) => void;
 }
 
 /**
@@ -27,7 +29,8 @@ export interface SpeechButtonProps {
 export function SpeechButton({ 
   language, 
   onTranscriptChange, 
-  disabled = false 
+  disabled = false,
+  onListeningChange
 }: SpeechButtonProps): JSX.Element {
   const { 
     isListening, 
@@ -40,6 +43,13 @@ export function SpeechButton({
 
   const isPressingRef = useRef(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+
+  // Notify parent when listening state changes
+  useEffect(() => {
+    if (onListeningChange) {
+      onListeningChange(isListening);
+    }
+  }, [isListening, onListeningChange]);
 
   // Update parent component when transcript changes
   useEffect(() => {
@@ -109,34 +119,48 @@ export function SpeechButton({
 
   return (
     <div className="flex flex-col items-center gap-1">
-      <button
-        ref={buttonRef}
-        disabled={disabled}
-        onMouseDown={handlePressStart}
-        onMouseUp={handlePressEnd}
-        onMouseLeave={handlePressCancel}
-        onTouchStart={handlePressStart}
-        onTouchEnd={handlePressEnd}
-        onTouchCancel={handlePressCancel}
-        className={`
-          p-3 rounded-full transition-all duration-200
-          ${isListening 
-            ? 'bg-red-500 scale-110 animate-pulse' 
-            : 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700'
-          }
-          ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer active:scale-95'}
-          shadow-lg
-        `}
-        aria-label={isListening ? 'Recording... Release to stop' : 'Press and hold to record'}
-        aria-pressed={isListening}
-        title={isListening ? 'Recording... Release to stop' : 'Press and hold to record'}
-      >
-        {isListening ? (
-          <Mic className="w-5 h-5 text-white" />
-        ) : (
-          <Mic className="w-5 h-5 text-white" />
+      <div className="relative">
+        <button
+          ref={buttonRef}
+          disabled={disabled}
+          onMouseDown={handlePressStart}
+          onMouseUp={handlePressEnd}
+          onMouseLeave={handlePressCancel}
+          onTouchStart={handlePressStart}
+          onTouchEnd={handlePressEnd}
+          onTouchCancel={handlePressCancel}
+          className={`
+            p-3 rounded-full transition-all duration-200 relative z-10
+            ${isListening 
+              ? 'bg-red-500 scale-110' 
+              : 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700'
+            }
+            ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer active:scale-95'}
+            shadow-lg
+          `}
+          aria-label={isListening ? 'Recording... Release to stop' : 'Press and hold to record'}
+          aria-pressed={isListening}
+          title={isListening ? 'Recording... Release to stop' : 'Press and hold to record'}
+        >
+          {isListening ? (
+            <Mic className="w-5 h-5 text-white" />
+          ) : (
+            <Mic className="w-5 h-5 text-white" />
+          )}
+        </button>
+        
+        {/* Pulsing ring animation when listening */}
+        {isListening && (
+          <div className="absolute inset-0 rounded-full border-4 border-orange-300 pulse-ring" />
         )}
-      </button>
+      </div>
+      
+      {/* Voice Wave Visualizer */}
+      {isListening && (
+        <div className="mt-2">
+          <VoiceWave isListening={isListening} />
+        </div>
+      )}
       
       {/* Visual feedback for recording state */}
       {isListening && (

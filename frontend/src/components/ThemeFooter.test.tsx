@@ -23,7 +23,7 @@ describe('ThemeFooter', () => {
     
     const footer = container.querySelector('footer');
     expect(footer).toBeInTheDocument();
-    expect(footer).toHaveClass('bg-gradient-to-r', 'from-saffron-500', 'to-saffron-600');
+    expect(footer).toHaveClass('bg-gradient-to-r', 'from-orange-500', 'to-orange-600');
   });
 
   it('should have the Preamble text with reduced opacity', () => {

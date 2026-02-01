@@ -145,8 +145,10 @@ export function useMarketRates(): UseMarketRatesReturn {
       setIsLoading(false);
     }
 
-    // Fetch fresh rates
-    fetchRates();
+    // Add a small delay before first fetch to ensure backend is ready
+    const initialFetchTimer = setTimeout(() => {
+      fetchRates();
+    }, 500); // 500ms delay
 
     // Set up auto-refresh interval
     refreshIntervalRef.current = setInterval(() => {
@@ -156,6 +158,7 @@ export function useMarketRates(): UseMarketRatesReturn {
     // Cleanup on unmount
     return () => {
       isMountedRef.current = false;
+      clearTimeout(initialFetchTimer);
       if (refreshIntervalRef.current) {
         clearInterval(refreshIntervalRef.current);
       }

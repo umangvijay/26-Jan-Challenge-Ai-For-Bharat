@@ -39,6 +39,13 @@ export function SmartReplyBar({
     onReplyClick(phrase);
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent, phrase: string) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleReplyClick(phrase);
+    }
+  };
+
   return (
     <div 
       className="flex flex-wrap gap-2 justify-center mb-3"
@@ -49,6 +56,7 @@ export function SmartReplyBar({
         <button
           key={index}
           onClick={() => handleReplyClick(phrase)}
+          onKeyDown={(e) => handleKeyDown(e, phrase)}
           disabled={disabled}
           className={`
             px-4 py-2 rounded-full text-sm font-medium

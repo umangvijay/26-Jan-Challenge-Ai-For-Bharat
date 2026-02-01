@@ -86,10 +86,12 @@ async def negotiate(request: NegotiateRequest) -> NegotiateResponse:
     - Translated text in target language
     - Sentiment score (-1.0 to 1.0)
     - Celebration flag (true if deal keywords detected)
+    - AI suggestion (optional price coaching)
     
     Requirements: 9.1, 9.2, 9.3, 9.4
     """
-    from app.services.translation import process_negotiation
+    from app.services.translation import process_negotiation, generate_ai_suggestion
+    from app.services.market_rates import get_market_rates
     
     logger.info(
         f"Negotiation request: '{request.text}' "
@@ -101,16 +103,28 @@ async def negotiate(request: NegotiateRequest) -> NegotiateResponse:
         request.text, request.source_lang, request.target_lang
     )
     
+    # Generate AI Price Coach suggestion if product and price provided
+    ai_suggestion = None
+    if request.current_product and request.current_price is not None:
+        market_rates = get_market_rates()
+        ai_suggestion = generate_ai_suggestion(
+            request.current_product,
+            request.current_price,
+            market_rates
+        )
+    
     # Create response
     response = NegotiateResponse(
         translated_text=translated_text,
         sentiment_score=sentiment_score,
         celebration_flag=celebration_flag,
+        ai_suggestion=ai_suggestion,
     )
     
     logger.info(
         f"Negotiation response: '{translated_text}' "
-        f"(sentiment: {sentiment_score:.2f}, celebration: {celebration_flag})"
+        f"(sentiment: {sentiment_score:.2f}, celebration: {celebration_flag}, "
+        f"ai_suggestion: {ai_suggestion})"
     )
     
     return response

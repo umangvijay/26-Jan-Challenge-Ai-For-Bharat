@@ -10,8 +10,8 @@
  * Requirements: 9.1, 10.1, 13.2
  */
 
-import { describe, it, expect, vi } from 'vitest';
-import { ApiError } from './api';
+import { describe, it, expect } from 'vitest';
+import { ApiError, negotiate, getMarketRates, apiClient } from './api';
 
 describe('API Client Service', () => {
 
@@ -40,22 +40,18 @@ describe('API Client Service', () => {
 
   describe('API Configuration', () => {
     it('should export negotiate function', () => {
-      const { negotiate } = require('./api');
       expect(typeof negotiate).toBe('function');
     });
 
     it('should export getMarketRates function', () => {
-      const { getMarketRates } = require('./api');
       expect(typeof getMarketRates).toBe('function');
     });
 
     it('should export ApiError class', () => {
-      const { ApiError } = require('./api');
       expect(typeof ApiError).toBe('function');
     });
 
     it('should export apiClient instance', () => {
-      const { apiClient } = require('./api');
       expect(apiClient).toBeDefined();
       expect(typeof apiClient.post).toBe('function');
       expect(typeof apiClient.get).toBe('function');

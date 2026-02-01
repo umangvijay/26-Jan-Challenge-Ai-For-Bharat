@@ -1,0 +1,79 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║   🇮🇳  SAMANVAY MANDI - HOW TO START  🇮🇳                    ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+
+📌 STEP-BY-STEP (EASIEST WAY):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Double-click: START.bat
+2. Two command windows will open (DON'T CLOSE THEM!)
+3. Wait 20 seconds ⏰
+4. Browser opens automatically at http://localhost:5173
+
+⚠️ IMPORTANT: If browser opens too early and shows error,
+   just wait 20 seconds and refresh the page (F5)
+
+
+📌 IF BROWSER DOESN'T OPEN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Double-click START.bat
+2. Wait 20 seconds
+3. Manually open browser and go to: http://localhost:5173
+
+
+📌 ALTERNATIVE: Python Script
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Type in terminal: python run.py
+Wait 20 seconds, then open: http://localhost:5173
+
+
+📌 WHAT YOU'LL SEE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Main App:  http://localhost:5173
+✅ API Docs:  http://localhost:8000/docs
+✅ Two command windows with server output
+
+
+📌 TO STOP:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Close the two command windows titled:
+- "Samanvay Backend"
+- "Samanvay Frontend"
+
+
+📌 FEATURES TO TRY:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Select Farmer or Trader role
+2. Choose product (Onion, Potato, etc.)
+3. Click "Detect My Location" 📍
+4. Start negotiation
+5. Type "40 rupees" - AI Coach appears! 🤖
+6. Say "deal pakki" - WhatsApp Invoice! 📄
+7. Try Bhojpuri or Haryanvi languages! 🗣️
+
+
+📌 TROUBLESHOOTING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problem: "This site can't be reached"
+Solution: Wait 20 seconds and refresh (F5)
+
+Problem: Nothing happens
+Solution: Read TROUBLESHOOTING.md
+
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║   🎉 DOUBLE-CLICK START.bat AND WAIT 20 SECONDS! 🎉         ║
+║                                                              ║
+║   Then open: http://localhost:5173                          ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
