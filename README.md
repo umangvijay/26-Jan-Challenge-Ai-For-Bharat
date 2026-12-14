@@ -2,26 +2,31 @@
 
 A Progressive Web App enabling real-time multilingual negotiation between farmers and traders in Indian agricultural markets with AI-powered price coaching.
 
-## 🚀 Quick Start (Choose One)
+## Run locally
 
-### Method 1: Double-Click START.bat (Easiest!)
-```
-Just double-click: START.bat
-```
-✅ Browser opens automatically at http://localhost:5173
+Use Python and Node.js with npm. Start the backend and frontend in separate terminals, each beginning at the repository root. The commands below use a POSIX shell.
 
-### Method 2: Run Python Script
+### Backend
+
 ```bash
-python run.py
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
-✅ Browser opens automatically
 
-### Method 3: VS Code (Press F5)
-1. Press `F5` in VS Code
-2. Select **"🚀 Start Samanvay (Browser Opens Auto)"**
-3. Browser opens automatically!
+On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell.
 
----
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Use the URL printed by Vite. The [Python launcher](run.py) references a machine-specific Windows interpreter path. Starting the services separately avoids that requirement.
 
 ## 🌐 Access URLs
 
@@ -41,7 +46,7 @@ python run.py
 
 ---
 
-## ✨ Features (Samanvay 2.0 - Winning Edition)
+## ✨ Features (Samanvay 2.0)
 
 ### Smart Features
 - 🤖 **AI Price Coach** - Real-time price analysis with confidence meter
@@ -67,36 +72,15 @@ python run.py
 
 ---
 
-## 🛑 To Stop Servers
+## Running tests
 
-Close the two command windows that opened when you started the app.
-
----
-
-## 🧪 Test Results
-
-- **Backend**: 75/75 tests passing (100%) ✅
-- **Property-Based Testing**: Using Hypothesis
-- **All Features**: Working perfectly!
-
-### Run Tests
-```bash
-# Backend tests
-cd backend
-D:\envs\myenv\Scripts\pytest tests/ -v
-
-# Frontend tests
-cd frontend
-npm run test
-```
-
----
+Use Ctrl+C in each terminal to stop the development servers. In the backend terminal, keep the virtual environment active and run `python -m pytest tests/ -v`. The test suite includes property-based checks using Hypothesis. In the frontend terminal run `npm run test` for Vitest.
 
 ## 📁 Project Structure
 
 ```
 samanvay/
-├── START.bat          ← Double-click to run!
+├── START.bat          ← Windows launcher
 ├── run.py             ← Python launcher
 ├── backend/           ← FastAPI backend
 │   ├── app/
@@ -105,7 +89,7 @@ samanvay/
 │   │   └── services/
 │   │       ├── translation.py  # AI Price Coach logic
 │   │       └── market_rates.py
-│   └── tests/         # 75 tests (100% passing)
+│   └── tests/         # Backend test suite
 └── frontend/          ← React + Vite frontend
     ├── src/
     │   ├── components/
@@ -143,7 +127,7 @@ node --version    # Should be 18+
 
 # Reinstall dependencies
 cd backend
-D:\envs\myenv\Scripts\pip install -r requirements.txt
+python -m pip install -r requirements.txt
 
 cd frontend
 npm install
@@ -186,7 +170,7 @@ Republic Day themed colors:
 
 ## 📊 Implementation Status
 
-### ✅ Completed (All 8 Tasks)
+### Project checklist
 - [x] Project setup with dependencies
 - [x] Backend API with AI Price Coach
 - [x] Bhojpuri & Haryanvi language support
